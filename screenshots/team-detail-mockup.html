@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Detail - Splunk Theme</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      background-color: #171D21;
+      color: #F3F4F6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background-color: #0D1117;
+      border-right: 1px solid #252F38;
+      display: flex;
+      flex-direction: column;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 16px;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background-color: #65A637;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .logo-text { font-size: 18px; font-weight: 600; }
+    .logo-subtext { font-size: 11px; color: #6B7280; }
+    .nav-section { padding: 8px 0; }
+    .nav-title {
+      color: #6B7280;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 12px 16px 8px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      margin: 2px 8px;
+      border-radius: 4px;
+      color: #9CA3AF;
+      cursor: pointer;
+    }
+    .nav-item:hover { background-color: #171D21; color: #F3F4F6; }
+    .nav-item.active {
+      background-color: rgba(101, 166, 55, 0.15);
+      color: #F3F4F6;
+      border-left: 3px solid #65A637;
+      margin-left: 5px;
+      padding-left: 13px;
+    }
+    .nav-icon { width: 20px; height: 20px; opacity: 0.7; }
+    .divider { height: 1px; background: #252F38; margin: 8px 16px; }
+
+    /* Main */
+    .main { flex: 1; display: flex; flex-direction: column; }
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 12px 24px;
+      background-color: #0D1117;
+      border-bottom: 1px solid #252F38;
+      gap: 12px;
+    }
+    .user-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #65A637;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .content { padding: 24px 32px; flex: 1; }
+
+    /* Back Button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #9CA3AF;
+      font-size: 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .back-btn:hover { color: #E5E7EB; }
+
+    /* Team Header */
+    .team-header {
+      background: linear-gradient(135deg, #4A8829 0%, #65A637 100%);
+      border-radius: 4px;
+      padding: 24px 32px;
+      margin-bottom: 24px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .team-title { font-size: 28px; font-weight: 600; color: white; margin-bottom: 8px; }
+    .team-desc { color: rgba(255,255,255,0.85); font-size: 15px; margin-bottom: 16px; }
+    .team-meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .meta-item { color: rgba(255,255,255,0.9); font-size: 13px; }
+    .meta-label { color: rgba(255,255,255,0.6); }
+    .edit-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.5);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    /* On-Call Section */
+    .oncall-section {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .oncall-card {
+      flex: 1;
+      background-color: #1E262C;
+      border: 1px solid #3C4A57;
+      border-radius: 4px;
+      padding: 16px;
+    }
+    .oncall-title {
+      color: #9CA3AF;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .oncall-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(101,166,55,0.1);
+      border: 1px solid rgba(101,166,55,0.3);
+      border-radius: 4px;
+    }
+    .oncall-badge.secondary {
+      background: rgba(59,130,246,0.1);
+      border-color: rgba(59,130,246,0.3);
+    }
+    .oncall-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+    }
+    .oncall-info { flex: 1; }
+    .oncall-name { font-weight: 600; font-size: 14px; }
+    .oncall-email { color: #9CA3AF; font-size: 12px; }
+    .role-chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .role-chip.primary { background: rgba(101,166,55,0.2); color: #7BB647; }
+    .role-chip.secondary { background: rgba(59,130,246,0.2); color: #60A5FA; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #3C4A57;
+      margin-bottom: 24px;
+    }
+    .tab {
+      padding: 12px 20px;
+      color: #9CA3AF;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tab.active {
+      color: #F3F4F6;
+      border-bottom-color: #65A637;
+    }
+
+    /* Section */
+    .section { margin-bottom: 32px; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .section-title { font-size: 18px; font-weight: 600; }
+    .outline-btn {
+      background: transparent;
+      border: 1px solid #65A637;
+      color: #65A637;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Calendar */
+    .calendar {
+      background-color: #1E262C;
+      border: 1px solid #3C4A57;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .calendar-header {
+      display: flex;
+      background-color: #252F38;
+      border-bottom: 1px solid #3C4A57;
+    }
+    .calendar-day-header {
+      flex: 1;
+      padding: 12px 8px;
+      text-align: center;
+      color: #9CA3AF;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-right: 1px solid #3C4A57;
+    }
+    .calendar-day-header:last-child { border-right: none; }
+    .calendar-day-header.today { background: rgba(101,166,55,0.15); color: #7BB647; }
+    .calendar-body { display: flex; min-height: 180px; }
+    .calendar-day {
+      flex: 1;
+      border-right: 1px solid #2D3843;
+      padding: 4px;
+    }
+    .calendar-day:last-child { border-right: none; }
+    .calendar-day.today { background: rgba(101,166,55,0.05); }
+    .calendar-date {
+      text-align: center;
+      padding: 8px 4px;
+      color: #6B7280;
+      font-size: 13px;
+    }
+    .calendar-date.today { color: #7BB647; font-weight: 600; }
+    .calendar-events { padding: 0 4px; }
+    .calendar-event {
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+    .calendar-event.primary {
+      background: rgba(101,166,55,0.25);
+      border-left: 3px solid #65A637;
+      color: #A7F3D0;
+    }
+    .calendar-event.secondary {
+      background: rgba(59,130,246,0.2);
+      border-left: 3px solid #3B82F6;
+      color: #93C5FD;
+    }
+    .event-role {
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+    }
+    .event-user { font-weight: 500; margin-top: 2px; }
+    .calendar-legend {
+      display: flex;
+      gap: 16px;
+      padding: 12px 16px;
+      border-top: 1px solid #3C4A57;
+      background-color: #252F38;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #9CA3AF;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    /* Roster Card */
+    .roster-card {
+      background-color: #1E262C;
+      border: 1px solid #3C4A57;
+      border-radius: 4px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .roster-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .roster-name { font-size: 16px; font-weight: 600; }
+    .roster-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      color: #6B7280;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .icon-btn:hover { color: #65A637; background: rgba(101,166,55,0.1); }
+    .icon-btn.delete:hover { color: #EF4444; background: rgba(239,68,68,0.1); }
+    .user-list { display: flex; flex-direction: column; gap: 8px; }
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background-color: #252F38;
+      border-radius: 4px;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .user-avatar-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: white;
+    }
+    .user-name { font-weight: 500; font-size: 14px; }
+    .user-email { color: #6B7280; font-size: 12px; }
+    .out-chip {
+      background: rgba(156,163,175,0.2);
+      color: #9CA3AF;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">&gt;</div>
+      <div>
+        <div class="logo-text">OnCall</div>
+        <div class="logo-subtext">Splunk Theme Demo</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="nav-section">
+      <div class="nav-title">Main</div>
+      <div class="nav-item">
+        <span>📊</span>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item active">
+        <span>👥</span>
+        <span>Teams</span>
+      </div>
+      <div class="nav-item">
+        <span>📅</span>
+        <span>Schedules</span>
+      </div>
+      <div class="nav-item">
+        <span>⚠️</span>
+        <span>Incidents</span>
+      </div>
+    </div>
+    <div style="flex:1"></div>
+    <div class="nav-section">
+      <div class="nav-item">
+        <span>⚙️</span>
+        <span>Settings</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="topbar">
+      <span style="color:#9CA3AF">🌙</span>
+      <span style="color:#9CA3AF">🔔</span>
+      <div class="user-btn">
+        <div class="user-avatar">AC</div>
+        <span>Alice Chen</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="back-btn">← Back to Teams</div>
+
+      <!-- Team Header -->
+      <div class="team-header">
+        <div class="header-top">
+          <div>
+            <h1 class="team-title">Platform Infrastructure</h1>
+            <p class="team-desc">Core platform services, Kubernetes, and cloud infrastructure</p>
+            <div class="team-meta">
+              <div class="meta-item"><span class="meta-label">Timezone:</span> America/Los_Angeles</div>
+              <div class="meta-item"><span class="meta-label">Slack:</span> #platform-oncall</div>
+              <div class="meta-item"><span class="meta-label">Email:</span> platform-oncall@example.com</div>
+            </div>
+          </div>
+          <button class="edit-btn">✏️ Edit Team</button>
+        </div>
+      </div>
+
+      <!-- On-Call Section -->
+      <div class="oncall-section">
+        <div class="oncall-card">
+          <div class="oncall-title">Primary On-Call</div>
+          <div class="oncall-badge">
+            <div class="oncall-avatar" style="background:#65A637">AC</div>
+            <div class="oncall-info">
+              <div class="oncall-name">Alice Chen</div>
+              <div class="oncall-email">alice.chen@example.com</div>
+            </div>
+            <span class="role-chip primary">Primary</span>
+          </div>
+        </div>
+        <div class="oncall-card">
+          <div class="oncall-title">Secondary On-Call</div>
+          <div class="oncall-badge secondary">
+            <div class="oncall-avatar" style="background:#3B82F6">BM</div>
+            <div class="oncall-info">
+              <div class="oncall-name">Bob Martinez</div>
+              <div class="oncall-email">bob.martinez@example.com</div>
+            </div>
+            <span class="role-chip secondary">Secondary</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tab active">Schedule</div>
+        <div class="tab">Rosters</div>
+        <div class="tab">Schedules</div>
+        <div class="tab">Incidents</div>
+      </div>
+
+      <!-- Schedule Section -->
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">Weekly Schedule</h2>
+          <button class="outline-btn">+ Add Override</button>
+        </div>
+        <div class="calendar">
+          <div class="calendar-header">
+            <div class="calendar-day-header">Sun</div>
+            <div class="calendar-day-header">Mon</div>
+            <div class="calendar-day-header">Tue</div>
+            <div class="calendar-day-header today">Wed</div>
+            <div class="calendar-day-header">Thu</div>
+            <div class="calendar-day-header">Fri</div>
+            <div class="calendar-day-header">Sat</div>
+          </div>
+          <div class="calendar-body">
+            <div class="calendar-day">
+              <div class="calendar-date">Jan 26</div>
+              <div class="calendar-events">
+                <div class="calendar-event primary">
+                  <div class="event-role">Primary</div>
+                  <div class="event-user">Alice</div>
+                </div>
+                <div class="calendar-event secondary">
+                  <div class="event-role">Secondary</div>
+                  <div class="event-user">Bob</div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-day">
+              <div class="calendar-date">Jan 27</div>
+              <div class="calendar-events">
+                <div class="calendar-event primary">
+                  <div class="event-role">Primary</div>
+                  <div class="event-user">Alice</div>
+                </div>
+                <div class="calendar-event secondary">
+                  <div class="event-role">Secondary</div>
+                  <div class="event-user">Bob</div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-day">
+              <div class="calendar-date">Jan 28</div>
+              <div class="calendar-events">
+                <div class="calendar-event primary">
+                  <div class="event-role">Primary</div>
+                  <div class="event-user">Alice</div>
+                </div>
+                <div class="calendar-event secondary">
+                  <div class="event-role">Secondary</div>
+                  <div class="event-user">Bob</div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-day today">
+              <div class="calendar-date today">Jan 29</div>
+              <div class="calendar-events">
+                <div class="calendar-event primary">
+                  <div class="event-role">Primary</div>
+                  <div class="event-user">Alice</div>
+                </div>
+                <div class="calendar-event secondary">
+                  <div class="event-role">Secondary</div>
+                  <div class="event-user">Bob</div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-day">
+              <div class="calendar-date">Jan 30</div>
+              <div class="calendar-events">
+                <div class="calendar-event primary">
+                  <div class="event-role">Primary</div>
+                  <div class="event-user">Alice</div>
+                </div>
+                <div class="calendar-event secondary">
+                  <div class="event-role">Secondary</div>
+                  <div class="event-user">Bob</div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-day">
+              <div class="calendar-date">Jan 31</div>
+              <div class="calendar-events">
+                <div class="calendar-event primary">
+                  <div class="event-role">Primary</div>
+                  <div class="event-user">Emma</div>
+                </div>
+                <div class="calendar-event secondary">
+                  <div class="event-role">Secondary</div>
+                  <div class="event-user">Alice</div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-day">
+              <div class="calendar-date">Feb 1</div>
+              <div class="calendar-events">
+                <div class="calendar-event primary">
+                  <div class="event-role">Primary</div>
+                  <div class="event-user">Emma</div>
+                </div>
+                <div class="calendar-event secondary">
+                  <div class="event-role">Secondary</div>
+                  <div class="event-user">Alice</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="calendar-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#65A637"></div> Primary</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div> Secondary</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#6B7280"></div> Shadow</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#F97316"></div> Override</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rosters Section (Preview) -->
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">Rosters (2)</h2>
+          <button class="outline-btn">+ Create Roster</button>
+        </div>
+        <div class="roster-card">
+          <div class="roster-header">
+            <div class="roster-name">Primary Rotation</div>
+            <div class="roster-actions">
+              <div class="icon-btn">👤+</div>
+              <div class="icon-btn">✏️</div>
+              <div class="icon-btn delete">🗑️</div>
+            </div>
+          </div>
+          <div class="user-list">
+            <div class="user-row">
+              <div class="user-info">
+                <div class="user-avatar-sm" style="background:#65A637">AC</div>
+                <div>
+                  <div class="user-name">Alice Chen</div>
+                  <div class="user-email">alice.chen@example.com</div>
+                </div>
+              </div>
+              <div class="icon-btn delete">🗑️</div>
+            </div>
+            <div class="user-row">
+              <div class="user-info">
+                <div class="user-avatar-sm" style="background:#3B82F6">BM</div>
+                <div>
+                  <div class="user-name">Bob Martinez</div>
+                  <div class="user-email">bob.martinez@example.com</div>
+                </div>
+              </div>
+              <div class="icon-btn delete">🗑️</div>
+            </div>
+            <div class="user-row">
+              <div class="user-info">
+                <div class="user-avatar-sm" style="background:#EC4899">EJ</div>
+                <div>
+                  <div class="user-name">Emma Johnson</div>
+                  <div class="user-email">emma.johnson@example.com</div>
+                </div>
+              </div>
+              <div class="icon-btn delete">🗑️</div>
+            </div>
+          </div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-header">
+            <div class="roster-name">Secondary Rotation</div>
+            <div class="roster-actions">
+              <div class="icon-btn">👤+</div>
+              <div class="icon-btn">✏️</div>
+              <div class="icon-btn delete">🗑️</div>
+            </div>
+          </div>
+          <div class="user-list">
+            <div class="user-row">
+              <div class="user-info">
+                <div class="user-avatar-sm" style="background:#10B981">CW</div>
+                <div>
+                  <div class="user-name">Carol Williams</div>
+                  <div class="user-email">carol.williams@example.com</div>
+                </div>
+              </div>
+              <div class="icon-btn delete">🗑️</div>
+            </div>
+            <div class="user-row">
+              <div class="user-info">
+                <div class="user-avatar-sm" style="background:#F59E0B">DK</div>
+                <div>
+                  <div class="user-name">David Kim</div>
+                  <div class="user-email">david.kim@example.com</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="out-chip">Out of Rotation</span>
+                <div class="icon-btn delete">🗑️</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
