@@ -158,20 +158,28 @@ export const splunkDivergent = {
 
 export const splunkNavigationLight = {
   background: '#1F2937',
-  backgroundHover: '#374151',
-  text: '#E5E7EB',
-  textActive: '#FFFFFF',
   indicator: '#65A637',
-  divider: '#4B5563',
+  color: '#E5E7EB',
+  selectedColor: '#FFFFFF',
+  navItem: {
+    hoverBackground: '#374151',
+  },
+  submenu: {
+    background: '#374151',
+  },
 } as const;
 
 export const splunkNavigationDark = {
   background: '#0D1117',
-  backgroundHover: '#171D21',
-  text: '#9CA3AF',
-  textActive: '#FFFFFF',
   indicator: '#65A637',
-  divider: '#252F38',
+  color: '#9CA3AF',
+  selectedColor: '#FFFFFF',
+  navItem: {
+    hoverBackground: '#171D21',
+  },
+  submenu: {
+    background: '#171D21',
+  },
 } as const;
 
 // =============================================================================

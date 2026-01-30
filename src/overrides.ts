@@ -10,7 +10,6 @@
  */
 
 import { splunkBrand, splunkGrays, splunkSemanticLight, splunkSemanticDark } from './colors';
-import type { BackstageOverrides } from '@backstage/theme';
 
 // =============================================================================
 // SHARED OVERRIDES (Both themes)
@@ -24,7 +23,7 @@ const sharedShape = {
 // LIGHT THEME COMPONENT OVERRIDES
 // =============================================================================
 
-export const splunkLightOverrides: BackstageOverrides = {
+export const splunkLightOverrides = {
   // Backstage Header
   BackstageHeader: {
     header: {
@@ -323,7 +322,7 @@ export const splunkLightOverrides: BackstageOverrides = {
 // DARK THEME COMPONENT OVERRIDES
 // =============================================================================
 
-export const splunkDarkOverrides: BackstageOverrides = {
+export const splunkDarkOverrides = {
   // Backstage Header
   BackstageHeader: {
     header: {
